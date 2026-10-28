@@ -9,7 +9,7 @@ class AppLocalizationsEs extends AppLocalizations {
   AppLocalizationsEs([String locale = 'es']) : super(locale);
 
   @override
-  String get appTitle => 'Clash Companion';
+  String get appTitle => 'CoC Analytics';
 
   @override
   String get language => 'Idioma';
