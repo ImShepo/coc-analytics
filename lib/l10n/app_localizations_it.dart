@@ -1273,4 +1273,375 @@ class AppLocalizationsIt extends AppLocalizations {
   String rivalCardTrophies(int you, int them) {
     return '$you vs $them coppe';
   }
+
+  @override
+  String get shareAction => 'Condividi';
+
+  @override
+  String get shareImage => 'Condividi immagine';
+
+  @override
+  String get shareLink => 'Condividi testo';
+
+  @override
+  String get copyLink => 'Copia link';
+
+  @override
+  String get linkCopied => 'Link copiato';
+
+  @override
+  String get shareCardGetApp => 'Gratis su Google Play';
+
+  @override
+  String get shareCardTrophies => 'Trofei';
+
+  @override
+  String get shareCardBest => 'Record';
+
+  @override
+  String get shareCardWarStars => 'Stelle guerra';
+
+  @override
+  String get shareCardLevel => 'Livello';
+
+  @override
+  String get shareCardAttackWins => 'Vittorie';
+
+  @override
+  String get shareCardDonations => 'Donate';
+
+  @override
+  String get shareCardMembers => 'Membri';
+
+  @override
+  String get shareCardPoints => 'Punti';
+
+  @override
+  String sharePlayerText(
+      String name, String tag, String th, String trophies, String link) {
+    return '$name ($tag) · TH$th · $trophies 🏆\nGuarda il profilo completo su CoC Analytics: $link';
+  }
+
+  @override
+  String shareMemberText(String name, String tag, String th, String link) {
+    return '$name ($tag) · TH$th\nGuarda il profilo completo su CoC Analytics: $link';
+  }
+
+  @override
+  String shareClanText(String name, String tag, String members, String link) {
+    return 'Clan $name ($tag) · $members/50 membri\nStatistiche, guerre e membri su CoC Analytics: $link';
+  }
+
+  @override
+  String shareRecruitText(String name, String tag, String level, String members,
+      String th, String trophies, String war, String link) {
+    return '📣 $name ($tag) sta reclutando\n🏰 Livello $level · $members/50 membri\n✅ Requisiti: TH$th+ · $trophies 🏆\n⚔️ $war\nGuarda il clan e unisciti: $link';
+  }
+
+  @override
+  String shareReportHeader(String clan) {
+    return '📊 Report della stagione — $clan';
+  }
+
+  @override
+  String shareReportTotals(String donations, String received, String trophies) {
+    return 'Donate: $donations · Ricevute: $received · Trofei medi: $trophies';
+  }
+
+  @override
+  String get shareReportTopDonors => '🏅 Migliori donatori:';
+
+  @override
+  String shareReportNoDonations(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '💤 $count membri non hanno donato in questa stagione',
+      one: '💤 1 membro non ha donato in questa stagione',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shareReportFooter(String link) {
+    return 'Report creato con CoC Analytics: $link';
+  }
+
+  @override
+  String shareWarReminderHeader(String opponent) {
+    return '⚔️ Guerra contro $opponent';
+  }
+
+  @override
+  String shareWarReminderTime(String time) {
+    return '⏳ Termina tra $time';
+  }
+
+  @override
+  String shareWarReminderPending(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Mancano $count attacchi:',
+      one: 'Manca 1 attacco:',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shareWarReminderLine(String name, String used, String total) {
+    return '• $name ($used/$total)';
+  }
+
+  @override
+  String get shareWarReminderAllDone =>
+      '✅ Hanno attaccato tutti! Ottimo lavoro.';
+
+  @override
+  String shareWarReminderFooter(String link) {
+    return 'Segui la guerra in diretta su CoC Analytics: $link';
+  }
+
+  @override
+  String shareInviteText(String code, String link) {
+    return 'Uso CoC Analytics per vedere le statistiche di giocatori e clan di Clash of Clans. Scaricala gratis con il mio link: $link\nCodice invito: $code';
+  }
+
+  @override
+  String shareInviteClanText(String clan, String link) {
+    return 'Nel clan $clan usiamo CoC Analytics per seguire guerre, donazioni e confrontare account. Scaricala gratis: $link';
+  }
+
+  @override
+  String get sharedPlayerCompareWithMe => 'Confronta con me';
+
+  @override
+  String get menuInviteFriends => 'Invita amici';
+
+  @override
+  String get menuRateApp => 'Valuta l\'app';
+
+  @override
+  String get inviteTitle => 'Invita amici';
+
+  @override
+  String get inviteHeadline => 'Fai crescere la tua community';
+
+  @override
+  String get inviteBody =>
+      'Condividi il tuo link. Ogni persona che crea un account con esso conta come tua recluta e ti fa salire di grado.';
+
+  @override
+  String get inviteYourCode => 'Il tuo codice invito';
+
+  @override
+  String get inviteShareButton => 'Condividi invito';
+
+  @override
+  String get inviteCopyCode => 'Copia codice';
+
+  @override
+  String get inviteCodeCopied => 'Codice copiato';
+
+  @override
+  String inviteRecruits(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reclute',
+      one: '1 recluta',
+      zero: 'Ancora nessuna recluta',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String inviteNextTier(int count, String tier) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Mancano $count reclute per diventare $tier',
+      one: 'Manca 1 recluta per diventare $tier',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get inviteMaxTier => 'Hai raggiunto il grado massimo!';
+
+  @override
+  String get inviteHowItWorks => 'Come funziona';
+
+  @override
+  String get inviteStep1 =>
+      'Condividi il tuo link su WhatsApp, Discord o nella chat del clan.';
+
+  @override
+  String get inviteStep2 => 'Il tuo amico installa l\'app e crea l\'account.';
+
+  @override
+  String get inviteStep3 => 'Ottieni una recluta e sali di grado.';
+
+  @override
+  String get inviteHaveCode => 'Qualcuno ti ha invitato?';
+
+  @override
+  String get inviteEnterCode => 'Codice (6 caratteri)';
+
+  @override
+  String get inviteRedeemButton => 'Riscatta';
+
+  @override
+  String inviteRedeemed(String code) {
+    return 'Ti sei unito con l\'invito $code';
+  }
+
+  @override
+  String get inviteSuccess => 'Invito applicato! Grazie per esserti unito.';
+
+  @override
+  String get inviteErrorInvalid => 'Questo codice non esiste.';
+
+  @override
+  String get inviteErrorOwn => 'Non puoi usare il tuo codice.';
+
+  @override
+  String get inviteErrorAlready => 'Hai già riscattato un invito.';
+
+  @override
+  String get inviteErrorTooOld =>
+      'Gli inviti si possono riscattare solo su account nuovi.';
+
+  @override
+  String get inviteErrorFailed => 'Impossibile riscattare. Riprova.';
+
+  @override
+  String get inviteLoadError =>
+      'Impossibile caricare. Controlla la connessione.';
+
+  @override
+  String get recruiterTier0 => 'Nessun grado';
+
+  @override
+  String get recruiterTier1 => 'Recluta';
+
+  @override
+  String get recruiterTier2 => 'Sergente';
+
+  @override
+  String get recruiterTier3 => 'Capitano';
+
+  @override
+  String get recruiterTier4 => 'Generale';
+
+  @override
+  String get recruiterTier5 => 'Leggenda';
+
+  @override
+  String get clanHubTitle => 'Centro clan';
+
+  @override
+  String get clanHubOpen => 'Centro clan';
+
+  @override
+  String get clanHubAppUsersTitle => 'Il tuo clan nell\'app';
+
+  @override
+  String clanHubAppUsers(int count, int total) {
+    return '$count membri su $total usano CoC Analytics';
+  }
+
+  @override
+  String get clanHubAppUsersHint =>
+      'Invita gli altri così tutti seguono guerre e donazioni.';
+
+  @override
+  String get clanHubNoneYet =>
+      'Quasi nessuno del clan usa ancora l\'app. Sii il primo a invitare!';
+
+  @override
+  String get clanHubInviteClan => 'Invita il clan';
+
+  @override
+  String get clanHubWarSection => 'Guerra in corso';
+
+  @override
+  String clanHubWarVs(String opponent) {
+    return 'Contro $opponent';
+  }
+
+  @override
+  String clanHubWarPending(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Mancano $count attacchi',
+      one: 'Manca 1 attacco',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clanHubWarAllDone => 'Hanno attaccato tutti!';
+
+  @override
+  String get clanHubWarNone => 'Il clan non è in guerra in questo momento.';
+
+  @override
+  String clanHubWarPreparation(String opponent) {
+    return 'Giorno di preparazione contro $opponent.';
+  }
+
+  @override
+  String get clanHubWarUnavailable =>
+      'Impossibile vedere la guerra (il registro potrebbe essere privato).';
+
+  @override
+  String get clanHubShareReminder => 'Condividi promemoria';
+
+  @override
+  String get clanHubReportSection => 'Report della stagione';
+
+  @override
+  String get clanHubTotalDonations => 'Donate';
+
+  @override
+  String get clanHubTotalReceived => 'Ricevute';
+
+  @override
+  String get clanHubAvgTrophies => 'Trofei medi';
+
+  @override
+  String get clanHubTownHalls => 'Municipi';
+
+  @override
+  String get clanHubTopDonors => 'Migliori donatori';
+
+  @override
+  String get clanHubLowRatio => 'Ricevono molto più di quanto donano';
+
+  @override
+  String clanHubNoDonations(int count) {
+    return 'Nessuna donazione in questa stagione ($count)';
+  }
+
+  @override
+  String get clanHubSeasonNote =>
+      'Le donazioni si azzerano ogni stagione; all\'inizio è normale vedere zeri.';
+
+  @override
+  String get clanHubShareReport => 'Condividi report';
+
+  @override
+  String get clanHubRecruitSection => 'Reclutamento';
+
+  @override
+  String get clanHubRecruitHint =>
+      'Pubblica un annuncio pronto per Discord, Reddit o WhatsApp con i requisiti del clan.';
+
+  @override
+  String get clanHubShareRecruit => 'Condividi annuncio';
+
+  @override
+  String get warRoomRemind => 'Ricorda';
 }

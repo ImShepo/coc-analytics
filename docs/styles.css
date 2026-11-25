@@ -361,3 +361,20 @@ main {
 .site-footer .disclaimer {
   text-align: left;
 }
+
+.invite-code {
+  margin-top: 16px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.features {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  margin: 24px 0;
+}
+
+.features .card h3 {
+  margin-top: 0;
+}

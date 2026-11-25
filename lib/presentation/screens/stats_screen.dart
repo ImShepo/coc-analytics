@@ -7,6 +7,7 @@ import 'package:coc/l10n/app_localizations.dart';
 import 'package:coc/l10n/catalog_l10n.dart';
 import 'package:coc/l10n/locale_extensions.dart';
 import 'package:coc/presentation/screens/compare_screen.dart';
+import 'package:coc/presentation/share/share_actions.dart';
 import 'package:coc/presentation/widgets/achievement_tile.dart';
 import 'package:coc/presentation/widgets/backgrounds/app_screen_stack.dart';
 import 'package:coc/presentation/widgets/backgrounds/app_screen_background_variant.dart';
@@ -14,13 +15,15 @@ import 'package:coc/presentation/widgets/coc_network_image.dart';
 import 'package:coc/presentation/widgets/label_chip.dart';
 import 'package:coc/presentation/widgets/liquid_glass.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class StatsScreen extends StatelessWidget {
+class StatsScreen extends ConsumerWidget {
   static const name = 'stats-screen';
 
   final Player player;
+  final VoidCallback? onBack;
 
-  const StatsScreen({super.key, required this.player});
+  const StatsScreen({super.key, required this.player, this.onBack});
 
   String get _leagueIcon => player.league.iconUrls.medium.isEmpty
       ? 'http://clash-wiki.com/images/progress/leagues/no_league.png'
@@ -48,7 +51,7 @@ class StatsScreen extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final colorScheme = Theme.of(context).colorScheme;
 
@@ -64,10 +67,19 @@ class StatsScreen extends StatelessWidget {
             pinned: true,
             backgroundColor: colorScheme.onPrimary,
             leadingWidth: 42,
-            leading: const GlassBackLeading(),
+            leading: GlassBackLeading(onPressed: onBack),
             centerTitle: false,
             title: AppBarScreenTitle(l10n.statsTitle),
             actions: [
+              Padding(
+                padding: const EdgeInsets.only(right: 6),
+                child: GlassIconButton(
+                  icon: Icons.ios_share_rounded,
+                  tooltip: l10n.shareAction,
+                  style: GlassButtonStyle.ghostOnDark,
+                  onPressed: () => sharePlayer(context, ref, player),
+                ),
+              ),
               Padding(
                 padding: const EdgeInsets.only(right: 8),
                 child: GlassTextButton(

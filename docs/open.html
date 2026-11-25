@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CoC Analytics — Open in the app</title>
+  <meta name="description" content="Clash of Clans player and clan stats, war reminders, and clan reports. Free on Google Play." />
+  <meta property="og:title" content="CoC Analytics" />
+  <meta property="og:description" content="Clash of Clans player & clan stats, war reminders, and clan reports. Free on Google Play." />
+  <meta property="og:image" content="https://imshepo.github.io/coc-analytics/play_feature_graphic_1024x500.png" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="styles.css?v=4" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">CoC Analytics</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1 id="title">Opening CoC Analytics…</h1>
+      <p id="subtitle">If the app does not open, get it free on Google Play.</p>
+      <div class="actions">
+        <a class="btn btn-primary" id="open-app" href="#">Open in the app</a>
+        <a class="btn btn-ghost" id="play-store" href="https://play.google.com/store/apps/details?id=com.imshepo.coc">Get it on Google Play</a>
+      </div>
+      <p class="invite-code" id="invite-code" hidden></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>© 2026 ImShepo · CoC Analytics</div>
+      <div class="disclaimer">Unofficial companion app. Not affiliated with Supercell.</div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var PACKAGE = "com.imshepo.coc";
+      var params = new URLSearchParams(window.location.search);
+      var to = (params.get("to") || "").replace(/^\/+/, "");
+      var ref = (params.get("ref") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6);
+      if (!/^(p|clan|invite)\/[A-Z0-9]{1,15}$/i.test(to)) to = "";
+
+      var lang = (navigator.language || "en").slice(0, 2);
+      var copy = {
+        es: ["Abriendo CoC Analytics…", "Si la app no se abre, descárgala gratis en Google Play.", "Abrir en la app", "Descargar en Google Play", "Código de invitación: "],
+        pt: ["Abrindo o CoC Analytics…", "Se o app não abrir, baixe grátis no Google Play.", "Abrir no app", "Baixar no Google Play", "Código de convite: "],
+        fr: ["Ouverture de CoC Analytics…", "Si l'app ne s'ouvre pas, téléchargez-la gratuitement sur Google Play.", "Ouvrir dans l'app", "Télécharger sur Google Play", "Code d'invitation : "],
+        it: ["Apertura di CoC Analytics…", "Se l'app non si apre, scaricala gratis su Google Play.", "Apri nell'app", "Scarica su Google Play", "Codice invito: "],
+        en: ["Opening CoC Analytics…", "If the app does not open, get it free on Google Play.", "Open in the app", "Get it on Google Play", "Invite code: "]
+      }[lang] || null;
+      if (!copy) copy = ["Opening CoC Analytics…", "If the app does not open, get it free on Google Play.", "Open in the app", "Get it on Google Play", "Invite code: "];
+      document.getElementById("title").textContent = copy[0];
+      document.getElementById("subtitle").textContent = copy[1];
+      document.getElementById("open-app").textContent = copy[2];
+      document.getElementById("play-store").textContent = copy[3];
+      document.documentElement.lang = lang;
+
+      var referrer = "utm_source=link&utm_medium=web" + (ref ? "&ref=" + ref : "");
+      var playUrl = "https://play.google.com/store/apps/details?id=" + PACKAGE +
+        "&referrer=" + encodeURIComponent(referrer);
+      document.getElementById("play-store").href = playUrl;
+
+      if (ref) {
+        var codeEl = document.getElementById("invite-code");
+        codeEl.textContent = copy[4] + ref;
+        codeEl.hidden = false;
+      }
+
+      var path = "/" + to + (ref ? "?ref=" + ref : "");
+      var schemeUrl = "cocanalytics://open" + path;
+      var isAndroid = /Android/i.test(navigator.userAgent);
+      var openHref = isAndroid
+        ? "intent://open" + path + "#Intent;scheme=cocanalytics;package=" + PACKAGE +
+          ";S.browser_fallback_url=" + encodeURIComponent(playUrl) + ";end"
+        : schemeUrl;
+      document.getElementById("open-app").href = openHref;
+
+      if (isAndroid) {
+        window.location.replace(openHref);
+      }
+    })();
+  </script>
+</body>
+</html>

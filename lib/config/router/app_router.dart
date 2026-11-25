@@ -1,26 +1,41 @@
+import 'package:coc/config/router/deep_link_memory.dart';
 import 'package:coc/presentation/providers/auth/auth_provider.dart';
+import 'package:coc/presentation/providers/growth/growth_providers.dart';
 import 'package:coc/presentation/screens/clan_screen.dart';
 import 'package:coc/presentation/screens/link_player_screen.dart';
 import 'package:coc/presentation/screens/login_screen.dart';
 import 'package:coc/presentation/screens/player_screen.dart';
+import 'package:coc/presentation/screens/shared_player_screen.dart';
 import 'package:coc/presentation/screens/signin_screen.dart';
 import 'package:coc/presentation/screens/welcome_screen.dart';
+import 'package:coc/services/analytics_service.dart';
 import 'package:coc/services/auth_service.dart';
+import 'package:coc/services/referral_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 final appRouterProvider = Provider<GoRouter>((ref) {
   final refresh = ref.watch(authRouterRefreshProvider);
+  final analyticsObserver = AnalyticsService.observer();
 
   return GoRouter(
     initialLocation: '/',
     refreshListenable: refresh,
+    observers: [if (analyticsObserver != null) analyticsObserver],
     redirect: (context, state) {
       final auth = ref.read(authStateProvider);
       final tagAsync = ref.read(linkedPlayerTagProvider);
       final deferredAsync = ref.read(linkDeferredProvider);
       final welcomeAsync = ref.read(hasSeenWelcomeProvider);
       final loc = state.matchedLocation;
+
+      DeepLinkMemory.captureRef(state.uri);
+      if (loc.startsWith('/invite/')) {
+        final code = state.pathParameters['code'] ?? '';
+        ReferralService.savePendingCode(code)
+            .then((_) => redeemPendingReferral(ref));
+        return '/home';
+      }
 
       final authGate = loc == '/' || loc == '/login' || loc == '/register';
       final loggingIn = authGate || loc == '/link-player';
@@ -48,6 +63,9 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       final hasTag = tag != null && tag.isNotEmpty;
 
       if (!isLoggedIn) {
+        if (DeepLinkMemory.isShareTarget(loc)) {
+          DeepLinkMemory.remember(state.uri.toString());
+        }
         if (!hasSeenWelcome) {
           // First launch after install → welcome only.
           if (loc == '/') return null;
@@ -61,18 +79,21 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       if (hasTag) {
         final routeTag = AuthService.playerTagForRoute(tag);
         if (loggingIn || loc == '/' || loc == '/home') {
-          return '/player/$routeTag';
+          return DeepLinkMemory.take() ?? '/player/$routeTag';
         }
         return null;
       }
 
       // Logged in, no linked player → Inicio (guest home).
       if (deferred) {
-        if (authGate || loc == '/') return '/home';
+        if (authGate || loc == '/') return DeepLinkMemory.take() ?? '/home';
         return null;
       }
 
       if (loc == '/link-player') return null;
+      if (DeepLinkMemory.isShareTarget(loc)) {
+        DeepLinkMemory.remember(state.uri.toString());
+      }
       return '/link-player';
     },
     routes: [
@@ -110,12 +131,24 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         },
       ),
       GoRoute(
+        path: '/p/:playerTag',
+        name: SharedPlayerScreen.name,
+        builder: (context, state) => SharedPlayerScreen(
+          playerTag: state.pathParameters['playerTag'] ?? '',
+        ),
+      ),
+      GoRoute(
         path: '/clan/:clanId',
         name: ClanScreen.name,
         builder: (context, state) {
           final clanId = state.pathParameters['clanId'] ?? 'no-clanId';
           return ClanScreen(clanId: clanId);
         },
+      ),
+      GoRoute(
+        path: '/invite/:code',
+        name: 'invite-link',
+        redirect: (context, state) => '/home',
       ),
     ],
   );

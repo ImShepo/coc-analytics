@@ -12,7 +12,11 @@ import 'package:coc/presentation/widgets/backgrounds/app_screen_stack.dart';
 import 'package:coc/presentation/widgets/backgrounds/app_screen_background_variant.dart';
 import 'package:coc/presentation/widgets/coc_network_image.dart';
 import 'package:coc/presentation/widgets/member_profile_categories.dart';
+import 'package:coc/presentation/providers/growth/growth_providers.dart';
+import 'package:coc/services/share_links.dart';
+import 'package:coc/services/share_service.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 class ClanMemberScreen extends StatelessWidget {
   final MemberList member;
   final Player? viewerPlayer;
@@ -69,6 +73,30 @@ class ClanMemberScreen extends StatelessWidget {
             centerTitle: false,
             title: AppBarScreenTitle(member.name),
             actions: [
+              Consumer(
+                builder: (context, ref, _) => Padding(
+                  padding: const EdgeInsets.only(right: 6),
+                  child: GlassIconButton(
+                    icon: Icons.ios_share_rounded,
+                    tooltip: l10n.shareAction,
+                    style: GlassButtonStyle.ghostOnDark,
+                    onPressed: () => ShareService.shareText(
+                      context,
+                      text: l10n.shareMemberText(
+                        member.name,
+                        playerTagToDisplay(member.tag),
+                        '${member.townHallLevel}',
+                        ShareLinks.player(
+                          member.tag,
+                          ref: ref.read(myReferralCodeProvider).valueOrNull,
+                        ).toString(),
+                      ),
+                      contentType: 'player',
+                      itemId: normalizePlayerTag(member.tag),
+                    ),
+                  ),
+                ),
+              ),
               if (_canCompare)
                 Padding(
                   padding: const EdgeInsets.only(right: 8),

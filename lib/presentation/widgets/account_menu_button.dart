@@ -1,6 +1,9 @@
 import 'package:coc/l10n/locale_extensions.dart';
 import 'package:coc/presentation/providers/auth/auth_provider.dart';
+import 'package:coc/presentation/providers/growth/growth_providers.dart';
+import 'package:coc/presentation/screens/invite_screen.dart';
 import 'package:coc/presentation/widgets/liquid_glass.dart';
+import 'package:coc/services/review_prompter.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -36,6 +39,10 @@ class AccountMenuButton extends ConsumerWidget {
     );
     if (confirmed != true || !context.mounted) return;
 
+    final uid = ref.read(authStateProvider).valueOrNull?.uid;
+    if (uid != null) {
+      await ref.read(clanPresenceServiceProvider).unregister(uid);
+    }
     await ref.read(linkedPlayerTagProvider.notifier).clear();
     await ref.read(linkDeferredProvider.notifier).clear();
     if (!context.mounted) return;
@@ -77,6 +84,12 @@ class AccountMenuButton extends ConsumerWidget {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
       onSelected: (action) {
         switch (action) {
+          case _AccountAction.invite:
+            Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const InviteScreen()),
+            );
+          case _AccountAction.rate:
+            ReviewPrompter.openStoreListing();
           case _AccountAction.unlink:
             _unlink(context, ref);
           case _AccountAction.signOut:
@@ -84,6 +97,15 @@ class AccountMenuButton extends ConsumerWidget {
         }
       },
       itemBuilder: (context) => [
+        PopupMenuItem(
+          value: _AccountAction.invite,
+          child: Text(l10n.menuInviteFriends),
+        ),
+        PopupMenuItem(
+          value: _AccountAction.rate,
+          child: Text(l10n.menuRateApp),
+        ),
+        const PopupMenuDivider(),
         if (canUnlinkPlayer)
           PopupMenuItem(
             value: _AccountAction.unlink,
@@ -112,4 +134,4 @@ class AccountMenuButton extends ConsumerWidget {
   }
 }
 
-enum _AccountAction { unlink, signOut }
+enum _AccountAction { invite, rate, unlink, signOut }
