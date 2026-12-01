@@ -1,4 +1,8 @@
+import 'package:coc/config/helpers/clan_report.dart';
 import 'package:coc/config/helpers/player_tag.dart';
+import 'package:coc/presentation/providers/growth/growth_providers.dart';
+import 'package:coc/presentation/share/share_messages.dart';
+import 'package:coc/services/share_service.dart';
 import 'package:coc/config/theme/app_fonts.dart';
 import 'package:coc/domain/entities/current_clan_war.dart';
 import 'package:coc/l10n/locale_extensions.dart';
@@ -47,6 +51,28 @@ class WarRoomScreen extends ConsumerWidget {
               leading: const GlassBackLeading(),
               centerTitle: false,
               title: AppBarScreenTitle(l10n.warRoomTitle),
+              actions: [
+                if (war != null && warReminder(war) != null)
+                  Padding(
+                    padding: const EdgeInsets.only(right: 8),
+                    child: GlassTextButton(
+                      label: l10n.warRoomRemind,
+                      icon: Icons.notifications_active_rounded,
+                      style: GlassButtonStyle.ghostOnDark,
+                      onPressed: () => ShareService.shareText(
+                        context,
+                        text: ShareMessages.warReminder(
+                          l10n,
+                          war,
+                          warReminder(war)!,
+                          ref: ref.read(myReferralCodeProvider).valueOrNull,
+                        ),
+                        contentType: 'war_reminder',
+                        itemId: clanTag,
+                      ),
+                    ),
+                  ),
+              ],
             ),
             if (war == null || war.clan == null)
               const SliverFillRemaining(

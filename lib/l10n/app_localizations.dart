@@ -107,7 +107,7 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In es, this message translates to:
-  /// **'Clash Companion'**
+  /// **'CoC Analytics'**
   String get appTitle;
 
   /// No description provided for @language.
@@ -2383,6 +2383,572 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'{you} vs {them} copas'**
   String rivalCardTrophies(int you, int them);
+
+  /// No description provided for @shareAction.
+  ///
+  /// In es, this message translates to:
+  /// **'Compartir'**
+  String get shareAction;
+
+  /// No description provided for @shareImage.
+  ///
+  /// In es, this message translates to:
+  /// **'Compartir imagen'**
+  String get shareImage;
+
+  /// No description provided for @shareLink.
+  ///
+  /// In es, this message translates to:
+  /// **'Compartir texto'**
+  String get shareLink;
+
+  /// No description provided for @copyLink.
+  ///
+  /// In es, this message translates to:
+  /// **'Copiar enlace'**
+  String get copyLink;
+
+  /// No description provided for @linkCopied.
+  ///
+  /// In es, this message translates to:
+  /// **'Enlace copiado'**
+  String get linkCopied;
+
+  /// No description provided for @shareCardGetApp.
+  ///
+  /// In es, this message translates to:
+  /// **'Gratis en Google Play'**
+  String get shareCardGetApp;
+
+  /// No description provided for @shareCardTrophies.
+  ///
+  /// In es, this message translates to:
+  /// **'Copas'**
+  String get shareCardTrophies;
+
+  /// No description provided for @shareCardBest.
+  ///
+  /// In es, this message translates to:
+  /// **'Récord'**
+  String get shareCardBest;
+
+  /// No description provided for @shareCardWarStars.
+  ///
+  /// In es, this message translates to:
+  /// **'Estrellas guerra'**
+  String get shareCardWarStars;
+
+  /// No description provided for @shareCardLevel.
+  ///
+  /// In es, this message translates to:
+  /// **'Nivel'**
+  String get shareCardLevel;
+
+  /// No description provided for @shareCardAttackWins.
+  ///
+  /// In es, this message translates to:
+  /// **'Victorias'**
+  String get shareCardAttackWins;
+
+  /// No description provided for @shareCardDonations.
+  ///
+  /// In es, this message translates to:
+  /// **'Donadas'**
+  String get shareCardDonations;
+
+  /// No description provided for @shareCardMembers.
+  ///
+  /// In es, this message translates to:
+  /// **'Miembros'**
+  String get shareCardMembers;
+
+  /// No description provided for @shareCardPoints.
+  ///
+  /// In es, this message translates to:
+  /// **'Puntos'**
+  String get shareCardPoints;
+
+  /// No description provided for @sharePlayerText.
+  ///
+  /// In es, this message translates to:
+  /// **'{name} ({tag}) · TH{th} · {trophies} 🏆\nMira su perfil completo en CoC Analytics: {link}'**
+  String sharePlayerText(
+      String name, String tag, String th, String trophies, String link);
+
+  /// No description provided for @shareMemberText.
+  ///
+  /// In es, this message translates to:
+  /// **'{name} ({tag}) · TH{th}\nMira su perfil completo en CoC Analytics: {link}'**
+  String shareMemberText(String name, String tag, String th, String link);
+
+  /// No description provided for @shareClanText.
+  ///
+  /// In es, this message translates to:
+  /// **'Clan {name} ({tag}) · {members}/50 miembros\nEstadísticas, guerras y miembros en CoC Analytics: {link}'**
+  String shareClanText(String name, String tag, String members, String link);
+
+  /// No description provided for @shareRecruitText.
+  ///
+  /// In es, this message translates to:
+  /// **'📣 {name} ({tag}) está reclutando\n🏰 Nivel {level} · {members}/50 miembros\n✅ Requisitos: TH{th}+ · {trophies} 🏆\n⚔️ {war}\nMira el clan y únete: {link}'**
+  String shareRecruitText(String name, String tag, String level, String members,
+      String th, String trophies, String war, String link);
+
+  /// No description provided for @shareReportHeader.
+  ///
+  /// In es, this message translates to:
+  /// **'📊 Reporte de temporada — {clan}'**
+  String shareReportHeader(String clan);
+
+  /// No description provided for @shareReportTotals.
+  ///
+  /// In es, this message translates to:
+  /// **'Donadas: {donations} · Recibidas: {received} · Copas promedio: {trophies}'**
+  String shareReportTotals(String donations, String received, String trophies);
+
+  /// No description provided for @shareReportTopDonors.
+  ///
+  /// In es, this message translates to:
+  /// **'🏅 Top donadores:'**
+  String get shareReportTopDonors;
+
+  /// No description provided for @shareReportNoDonations.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{💤 1 miembro sin donar esta temporada} other{💤 {count} miembros sin donar esta temporada}}'**
+  String shareReportNoDonations(int count);
+
+  /// No description provided for @shareReportFooter.
+  ///
+  /// In es, this message translates to:
+  /// **'Reporte generado con CoC Analytics: {link}'**
+  String shareReportFooter(String link);
+
+  /// No description provided for @shareWarReminderHeader.
+  ///
+  /// In es, this message translates to:
+  /// **'⚔️ Guerra contra {opponent}'**
+  String shareWarReminderHeader(String opponent);
+
+  /// No description provided for @shareWarReminderTime.
+  ///
+  /// In es, this message translates to:
+  /// **'⏳ Termina en {time}'**
+  String shareWarReminderTime(String time);
+
+  /// No description provided for @shareWarReminderPending.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{Falta 1 ataque:} other{Faltan {count} ataques:}}'**
+  String shareWarReminderPending(int count);
+
+  /// No description provided for @shareWarReminderLine.
+  ///
+  /// In es, this message translates to:
+  /// **'• {name} ({used}/{total})'**
+  String shareWarReminderLine(String name, String used, String total);
+
+  /// No description provided for @shareWarReminderAllDone.
+  ///
+  /// In es, this message translates to:
+  /// **'✅ ¡Todos atacaron! Gran trabajo.'**
+  String get shareWarReminderAllDone;
+
+  /// No description provided for @shareWarReminderFooter.
+  ///
+  /// In es, this message translates to:
+  /// **'Sigue la guerra en vivo en CoC Analytics: {link}'**
+  String shareWarReminderFooter(String link);
+
+  /// No description provided for @shareInviteText.
+  ///
+  /// In es, this message translates to:
+  /// **'Uso CoC Analytics para ver stats de jugadores y clanes de Clash of Clans. Descárgala gratis con mi enlace: {link}\nCódigo de invitación: {code}'**
+  String shareInviteText(String code, String link);
+
+  /// No description provided for @shareInviteClanText.
+  ///
+  /// In es, this message translates to:
+  /// **'En {clan} estamos usando CoC Analytics para seguir la guerra, las donaciones y comparar cuentas. Descárgala gratis: {link}'**
+  String shareInviteClanText(String clan, String link);
+
+  /// No description provided for @sharedPlayerCompareWithMe.
+  ///
+  /// In es, this message translates to:
+  /// **'Comparar conmigo'**
+  String get sharedPlayerCompareWithMe;
+
+  /// No description provided for @menuInviteFriends.
+  ///
+  /// In es, this message translates to:
+  /// **'Invitar amigos'**
+  String get menuInviteFriends;
+
+  /// No description provided for @menuRateApp.
+  ///
+  /// In es, this message translates to:
+  /// **'Calificar la app'**
+  String get menuRateApp;
+
+  /// No description provided for @inviteTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Invitar amigos'**
+  String get inviteTitle;
+
+  /// No description provided for @inviteHeadline.
+  ///
+  /// In es, this message translates to:
+  /// **'Haz crecer tu comunidad'**
+  String get inviteHeadline;
+
+  /// No description provided for @inviteBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Comparte tu enlace. Cada persona que cree su cuenta con él cuenta como tu recluta y te hace subir de rango.'**
+  String get inviteBody;
+
+  /// No description provided for @inviteYourCode.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu código de invitación'**
+  String get inviteYourCode;
+
+  /// No description provided for @inviteShareButton.
+  ///
+  /// In es, this message translates to:
+  /// **'Compartir invitación'**
+  String get inviteShareButton;
+
+  /// No description provided for @inviteCopyCode.
+  ///
+  /// In es, this message translates to:
+  /// **'Copiar código'**
+  String get inviteCopyCode;
+
+  /// No description provided for @inviteCodeCopied.
+  ///
+  /// In es, this message translates to:
+  /// **'Código copiado'**
+  String get inviteCodeCopied;
+
+  /// No description provided for @inviteRecruits.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =0{Aún no tienes reclutas} =1{1 recluta} other{{count} reclutas}}'**
+  String inviteRecruits(int count);
+
+  /// No description provided for @inviteNextTier.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{Te falta 1 recluta para {tier}} other{Te faltan {count} reclutas para {tier}}}'**
+  String inviteNextTier(int count, String tier);
+
+  /// No description provided for @inviteMaxTier.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Alcanzaste el rango máximo!'**
+  String get inviteMaxTier;
+
+  /// No description provided for @inviteHowItWorks.
+  ///
+  /// In es, this message translates to:
+  /// **'Cómo funciona'**
+  String get inviteHowItWorks;
+
+  /// No description provided for @inviteStep1.
+  ///
+  /// In es, this message translates to:
+  /// **'Comparte tu enlace por WhatsApp, Discord o el chat del clan.'**
+  String get inviteStep1;
+
+  /// No description provided for @inviteStep2.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu amigo instala la app y crea su cuenta.'**
+  String get inviteStep2;
+
+  /// No description provided for @inviteStep3.
+  ///
+  /// In es, this message translates to:
+  /// **'Sumas un recluta y subes de rango.'**
+  String get inviteStep3;
+
+  /// No description provided for @inviteHaveCode.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Alguien te invitó?'**
+  String get inviteHaveCode;
+
+  /// No description provided for @inviteEnterCode.
+  ///
+  /// In es, this message translates to:
+  /// **'Código (6 caracteres)'**
+  String get inviteEnterCode;
+
+  /// No description provided for @inviteRedeemButton.
+  ///
+  /// In es, this message translates to:
+  /// **'Canjear'**
+  String get inviteRedeemButton;
+
+  /// No description provided for @inviteRedeemed.
+  ///
+  /// In es, this message translates to:
+  /// **'Te uniste con la invitación {code}'**
+  String inviteRedeemed(String code);
+
+  /// No description provided for @inviteSuccess.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Invitación aplicada! Gracias por unirte.'**
+  String get inviteSuccess;
+
+  /// No description provided for @inviteErrorInvalid.
+  ///
+  /// In es, this message translates to:
+  /// **'Ese código no existe.'**
+  String get inviteErrorInvalid;
+
+  /// No description provided for @inviteErrorOwn.
+  ///
+  /// In es, this message translates to:
+  /// **'No puedes usar tu propio código.'**
+  String get inviteErrorOwn;
+
+  /// No description provided for @inviteErrorAlready.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya canjeaste una invitación.'**
+  String get inviteErrorAlready;
+
+  /// No description provided for @inviteErrorTooOld.
+  ///
+  /// In es, this message translates to:
+  /// **'Las invitaciones solo se pueden canjear en cuentas nuevas.'**
+  String get inviteErrorTooOld;
+
+  /// No description provided for @inviteErrorFailed.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo canjear. Inténtalo de nuevo.'**
+  String get inviteErrorFailed;
+
+  /// No description provided for @inviteLoadError.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo cargar. Revisa tu conexión.'**
+  String get inviteLoadError;
+
+  /// No description provided for @recruiterTier0.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin rango'**
+  String get recruiterTier0;
+
+  /// No description provided for @recruiterTier1.
+  ///
+  /// In es, this message translates to:
+  /// **'Recluta'**
+  String get recruiterTier1;
+
+  /// No description provided for @recruiterTier2.
+  ///
+  /// In es, this message translates to:
+  /// **'Sargento'**
+  String get recruiterTier2;
+
+  /// No description provided for @recruiterTier3.
+  ///
+  /// In es, this message translates to:
+  /// **'Capitán'**
+  String get recruiterTier3;
+
+  /// No description provided for @recruiterTier4.
+  ///
+  /// In es, this message translates to:
+  /// **'General'**
+  String get recruiterTier4;
+
+  /// No description provided for @recruiterTier5.
+  ///
+  /// In es, this message translates to:
+  /// **'Leyenda'**
+  String get recruiterTier5;
+
+  /// No description provided for @clanHubTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Centro del clan'**
+  String get clanHubTitle;
+
+  /// No description provided for @clanHubOpen.
+  ///
+  /// In es, this message translates to:
+  /// **'Centro del clan'**
+  String get clanHubOpen;
+
+  /// No description provided for @clanHubAppUsersTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu clan en la app'**
+  String get clanHubAppUsersTitle;
+
+  /// No description provided for @clanHubAppUsers.
+  ///
+  /// In es, this message translates to:
+  /// **'{count} de {total} miembros usan CoC Analytics'**
+  String clanHubAppUsers(int count, int total);
+
+  /// No description provided for @clanHubAppUsersHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Invita al resto para que todos sigan la guerra y las donaciones.'**
+  String get clanHubAppUsersHint;
+
+  /// No description provided for @clanHubNoneYet.
+  ///
+  /// In es, this message translates to:
+  /// **'Casi nadie del clan usa la app todavía. ¡Sé el primero en invitar!'**
+  String get clanHubNoneYet;
+
+  /// No description provided for @clanHubInviteClan.
+  ///
+  /// In es, this message translates to:
+  /// **'Invitar al clan'**
+  String get clanHubInviteClan;
+
+  /// No description provided for @clanHubWarSection.
+  ///
+  /// In es, this message translates to:
+  /// **'Guerra actual'**
+  String get clanHubWarSection;
+
+  /// No description provided for @clanHubWarVs.
+  ///
+  /// In es, this message translates to:
+  /// **'Contra {opponent}'**
+  String clanHubWarVs(String opponent);
+
+  /// No description provided for @clanHubWarPending.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{Falta 1 ataque} other{Faltan {count} ataques}}'**
+  String clanHubWarPending(int count);
+
+  /// No description provided for @clanHubWarAllDone.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Todos atacaron!'**
+  String get clanHubWarAllDone;
+
+  /// No description provided for @clanHubWarNone.
+  ///
+  /// In es, this message translates to:
+  /// **'El clan no está en guerra ahora mismo.'**
+  String get clanHubWarNone;
+
+  /// No description provided for @clanHubWarPreparation.
+  ///
+  /// In es, this message translates to:
+  /// **'Día de preparación contra {opponent}.'**
+  String clanHubWarPreparation(String opponent);
+
+  /// No description provided for @clanHubWarUnavailable.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo ver la guerra (el registro puede ser privado).'**
+  String get clanHubWarUnavailable;
+
+  /// No description provided for @clanHubShareReminder.
+  ///
+  /// In es, this message translates to:
+  /// **'Compartir recordatorio'**
+  String get clanHubShareReminder;
+
+  /// No description provided for @clanHubReportSection.
+  ///
+  /// In es, this message translates to:
+  /// **'Reporte de temporada'**
+  String get clanHubReportSection;
+
+  /// No description provided for @clanHubTotalDonations.
+  ///
+  /// In es, this message translates to:
+  /// **'Donadas'**
+  String get clanHubTotalDonations;
+
+  /// No description provided for @clanHubTotalReceived.
+  ///
+  /// In es, this message translates to:
+  /// **'Recibidas'**
+  String get clanHubTotalReceived;
+
+  /// No description provided for @clanHubAvgTrophies.
+  ///
+  /// In es, this message translates to:
+  /// **'Copas prom.'**
+  String get clanHubAvgTrophies;
+
+  /// No description provided for @clanHubTownHalls.
+  ///
+  /// In es, this message translates to:
+  /// **'Ayuntamientos'**
+  String get clanHubTownHalls;
+
+  /// No description provided for @clanHubTopDonors.
+  ///
+  /// In es, this message translates to:
+  /// **'Top donadores'**
+  String get clanHubTopDonors;
+
+  /// No description provided for @clanHubLowRatio.
+  ///
+  /// In es, this message translates to:
+  /// **'Reciben mucho más de lo que donan'**
+  String get clanHubLowRatio;
+
+  /// No description provided for @clanHubNoDonations.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin donar esta temporada ({count})'**
+  String clanHubNoDonations(int count);
+
+  /// No description provided for @clanHubSeasonNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Las donaciones se reinician cada temporada; al inicio es normal ver ceros.'**
+  String get clanHubSeasonNote;
+
+  /// No description provided for @clanHubShareReport.
+  ///
+  /// In es, this message translates to:
+  /// **'Compartir reporte'**
+  String get clanHubShareReport;
+
+  /// No description provided for @clanHubRecruitSection.
+  ///
+  /// In es, this message translates to:
+  /// **'Reclutamiento'**
+  String get clanHubRecruitSection;
+
+  /// No description provided for @clanHubRecruitHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Publica un anuncio listo para Discord, Reddit o WhatsApp con los requisitos del clan.'**
+  String get clanHubRecruitHint;
+
+  /// No description provided for @clanHubShareRecruit.
+  ///
+  /// In es, this message translates to:
+  /// **'Compartir anuncio'**
+  String get clanHubShareRecruit;
+
+  /// No description provided for @warRoomRemind.
+  ///
+  /// In es, this message translates to:
+  /// **'Recordar'**
+  String get warRoomRemind;
 }
 
 class _AppLocalizationsDelegate

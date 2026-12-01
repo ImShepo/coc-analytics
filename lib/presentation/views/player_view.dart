@@ -10,6 +10,10 @@ import 'package:coc/domain/entities/player.dart';
 import 'package:coc/presentation/providers/clans/current_war_provider.dart';
 import 'package:coc/presentation/providers/players/player_provider.dart';
 import 'package:coc/presentation/providers/auth/rival_provider.dart';
+import 'package:coc/presentation/providers/growth/growth_providers.dart';
+import 'package:coc/presentation/screens/clan_hub_screen.dart';
+import 'package:coc/presentation/screens/invite_screen.dart';
+import 'package:coc/services/review_prompter.dart';
 import 'package:coc/presentation/widgets/war/war_now_card.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -370,6 +374,8 @@ class _PlayerContentState extends ConsumerState<_PlayerContent> {
     Future.microtask(() {
       if (!mounted) return;
       ref.read(rivalProfileProvider.notifier).record(widget.player);
+      _registerClanPresence();
+      ReviewPrompter.maybePrompt();
     });
   }
 
@@ -378,7 +384,26 @@ class _PlayerContentState extends ConsumerState<_PlayerContent> {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.player.clan.tag != widget.player.clan.tag) {
       _loadWar();
+      _registerClanPresence();
     }
+  }
+
+  void _registerClanPresence() {
+    final uid = ref.read(authStateProvider).valueOrNull?.uid;
+    final linked = ref.read(linkedPlayerTagProvider).valueOrNull;
+    final player = widget.player;
+    if (uid == null ||
+        linked == null ||
+        player.clan.tag.isEmpty ||
+        normalizePlayerTag(linked) != normalizePlayerTag(player.tag)) {
+      return;
+    }
+    ref.read(clanPresenceServiceProvider).register(
+          uid: uid,
+          playerTag: player.tag,
+          playerName: player.name,
+          clanTag: player.clan.tag,
+        );
   }
 
   void _loadWar() {
@@ -625,6 +650,47 @@ class _PlayerContentState extends ConsumerState<_PlayerContent> {
                         style: AppFonts.scrimCaption(fontSize: 11),
                       ),
                     ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
+                    child: Row(
+                      children: [
+                        if (player.clan.tag.isNotEmpty) ...[
+                          Expanded(
+                            child: GlassButton(
+                              label: l10n.clanHubOpen,
+                              icon: Icons.dashboard_customize_rounded,
+                              expanded: true,
+                              height: 42,
+                              onPressed: () => Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (_) => ClanHubScreen(
+                                    clanTag: normalizeClanTag(player.clan.tag),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                        ],
+                        Expanded(
+                          child: GlassButton(
+                            label: l10n.menuInviteFriends,
+                            icon: Icons.person_add_alt_1_rounded,
+                            style: GlassButtonStyle.light,
+                            expanded: true,
+                            height: 42,
+                            onPressed: () => Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => const InviteScreen(),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                   const SizedBox(height: 10),
                   SectionTitle(
                     title: l10n.categories,

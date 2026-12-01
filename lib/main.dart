@@ -3,6 +3,7 @@ import 'package:coc/config/theme/app_theme.dart';
 import 'package:coc/firebase_options.dart';
 import 'package:coc/l10n/app_localizations.dart';
 import 'package:coc/l10n/locale_provider.dart';
+import 'package:coc/presentation/providers/growth/growth_providers.dart';
 import 'package:coc/presentation/widgets/backgrounds/app_screen_background_variant.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
@@ -53,6 +54,7 @@ class MainApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final locale = ref.watch(localeProvider);
     final router = ref.watch(appRouterProvider);
+    ref.watch(growthBootstrapProvider);
 
     return MaterialApp.router(
       routerConfig: router,

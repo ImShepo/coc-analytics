@@ -6,7 +6,10 @@ import 'package:coc/domain/entities/clan.dart';
 import 'package:coc/domain/entities/player.dart' show Player;
 import 'package:coc/domain/entities/member_list.dart';
 import 'package:coc/presentation/providers/clans/clan_info_provider.dart';
+import 'package:coc/presentation/navigation.dart';
+import 'package:coc/presentation/screens/clan_hub_screen.dart';
 import 'package:coc/presentation/screens/clan_member_screen.dart';
+import 'package:coc/presentation/share/share_actions.dart';
 import 'package:coc/presentation/widgets/backgrounds/app_screen_stack.dart';
 import 'package:coc/presentation/widgets/backgrounds/app_screen_background_variant.dart';
 import 'package:coc/presentation/widgets/clan/clan_hero_header.dart';
@@ -789,7 +792,7 @@ class _MemberTile extends StatelessWidget {
   }
 }
 
-class _CustomSliverAppBar extends StatelessWidget {
+class _CustomSliverAppBar extends ConsumerWidget {
   final Clan clan;
 
   const _CustomSliverAppBar({required this.clan});
@@ -797,7 +800,8 @@ class _CustomSliverAppBar extends StatelessWidget {
   static const _heroRadius = 28.0;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
     return SliverAppBar(
       backgroundColor: Colors.transparent,
       surfaceTintColor: Colors.transparent,
@@ -812,9 +816,28 @@ class _CustomSliverAppBar extends StatelessWidget {
         ),
       ),
       leadingWidth: 42,
-      leading: const GlassBackLeading(),
+      leading: GlassBackLeading(onPressed: () => popOrGoHome(context)),
       centerTitle: false,
       title: AppBarScreenTitle(clan.name),
+      actions: [
+        GlassIconButton(
+          icon: Icons.ios_share_rounded,
+          tooltip: l10n.shareAction,
+          style: GlassButtonStyle.ghostOnDark,
+          onPressed: () => shareClan(context, ref, clan),
+        ),
+        Padding(
+          padding: const EdgeInsets.only(left: 6, right: 8),
+          child: GlassTextButton(
+            label: l10n.clanHubOpen,
+            icon: Icons.dashboard_customize_rounded,
+            style: GlassButtonStyle.ghostOnDark,
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => ClanHubScreen(clanTag: clan.tag)),
+            ),
+          ),
+        ),
+      ],
       flexibleSpace: FlexibleSpaceBar(
         collapseMode: CollapseMode.pin,
         background: Padding(

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>CoC Analytics — Privacy Policy</title>
   <meta name="description" content="Privacy Policy for the CoC Analytics mobile application." />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
   <header class="site-header">
@@ -34,7 +34,7 @@
     <h1>Privacy Policy</h1>
     <p class="meta">
       Effective date: July 20, 2026<br />
-      Last updated: July 20, 2026<br />
+      Last updated: November 25, 2026<br />
       Application: <strong>CoC Analytics</strong> (Android package name: <code>com.imshepo.coc</code>)
     </p>
 
@@ -60,7 +60,10 @@
     <h3>3.1 Information you provide</h3>
     <ul>
       <li><strong>Player or clan identifiers you search or enter</strong> (for example, player tags or clan tags such as <code>#ABC123</code>, and clan name search queries). These identifiers are used solely to retrieve and display the corresponding public game data.</li>
-      <li><strong>Optional account sign-in via Google.</strong> If you choose to sign in with Google, Google may share with the App basic account information associated with your Google account, such as your email address, display name, profile photo URL, and account identifiers / authentication tokens, depending on the permissions you grant. Today, the App uses Google Sign-In for authentication purposes within the client; we do not operate a separate user account backend that stores this information on our servers.</li>
+      <li><strong>Optional account sign-in via Google.</strong> If you choose to sign in with Google, Google may share with the App basic account information associated with your Google account, such as your email address, display name, profile photo URL, and account identifiers / authentication tokens, depending on the permissions you grant. Sign-in (Google or email/password) is handled by Google Firebase Authentication.</li>
+      <li><strong>Account profile stored in Google Cloud Firestore.</strong> When you sign in, we store a profile tied to your Firebase user ID containing: the Clash of Clans player tag you link (if any), whether you skipped linking, a pinned rival tag, a short daily history of your trophies and war stars, and your invite code.</li>
+      <li><strong>Invites (referrals).</strong> If you create an account using someone's invite link or code, we store a record linking your user ID to the inviter's user ID, the code used, your linked player tag (if any), and the date. Inviters only see how many people joined with their code, not who they are.</li>
+      <li><strong>Clan presence.</strong> When you link a player that belongs to a clan, we store your public player tag and in-game name under that clan so other signed-in users viewing the clan can see which members use the App. This entry is removed when you unlink your player or change clans.</li>
       <li><strong>Optional form fields</strong> shown in login/registration screens (for example, email or name fields). If those fields are not submitted to a server operated by us, any text you type remains on your device until you leave the screen and is not uploaded by the App.</li>
     </ul>
 
@@ -68,7 +71,9 @@
     <ul>
       <li><strong>App language preference</strong> (locale code such as <code>en</code>, <code>es</code>, <code>pt</code>, <code>fr</code>, or <code>it</code>), stored locally on your device using on-device preferences storage so the App can remember your language choice.</li>
       <li><strong>Temporary in-memory cache</strong> of recently retrieved public game data, kept only while the App is running (or for a short session window) to improve performance. This cache is not written as a permanent user profile on our servers.</li>
-      <li><strong>Standard technical communications data</strong> necessarily processed when your device connects to the internet (for example, IP address as seen by third-party servers you contact through the App). We do not operate our own analytics backend that collects this for advertising profiling.</li>
+      <li><strong>Standard technical communications data</strong> necessarily processed when your device connects to the internet (for example, IP address as seen by third-party servers you contact through the App). We do not use this for advertising profiling.</li>
+      <li><strong>Usage analytics (Google Analytics for Firebase).</strong> The App records pseudonymous usage events (for example: screens viewed, shares, invites sent or redeemed, app opens from a shared link) together with an app-instance identifier and basic device information (model, OS version, language, country derived from IP). We use this only to understand which features are useful and improve the App. It is not used for advertising.</li>
+      <li><strong>Install referrer (Android).</strong> On first launch, the App reads the Google Play install referrer to detect whether it was installed from an invite link, so the invite can be credited.</li>
     </ul>
 
     <h3>3.3 Public Clash of Clans game data</h3>
@@ -83,7 +88,6 @@
     <ul>
       <li>We do not sell personal information.</li>
       <li>We do not run third-party advertising SDKs in the App.</li>
-      <li>We do not use Firebase Analytics, Crashlytics, or similar product-analytics/crash SDKs in the current App build described by this Policy.</li>
       <li>We do not request access to your device camera, microphone, contacts, precise GPS location, or photo library for the core features described here.</li>
       <li>We do not upload user-generated photos, files, or messages to servers operated by us.</li>
     </ul>
@@ -94,6 +98,8 @@
       <li>Provide App functionality (search, display, and compare public player/clan statistics);</li>
       <li>Remember your language preference on your device;</li>
       <li>Enable optional Google Sign-In if you choose to use it;</li>
+      <li>Credit invites and show recruiter ranks, and show which clan members use the App;</li>
+      <li>Measure feature usage with pseudonymous analytics to improve the App;</li>
       <li>Secure, maintain, and improve the App’s reliability and user experience;</li>
       <li>Comply with legal obligations and respond to lawful requests;</li>
       <li>Communicate with you if you contact us about privacy or support.</li>
@@ -112,6 +118,9 @@
     <p>We do not sell your personal information. Depending on how you use the App, information may be processed by the following categories of third parties:</p>
     <ul>
       <li><strong>Supercell / Clash of Clans API</strong> — to retrieve public player and clan data you request. Their practices are governed by Supercell’s own terms and privacy materials.</li>
+      <li><strong>Google Firebase (Authentication, Cloud Firestore, Analytics)</strong> — infrastructure providers that store your account profile and pseudonymous usage events on our behalf.</li>
+      <li><strong>Other signed-in users</strong> — can see your public player tag and in-game name in the clan view if you linked a player in that clan.</li>
+      <li><strong>Apps you choose to share with</strong> — when you tap Share, the text, link, or image goes to the app you pick (for example WhatsApp or Discord).</li>
       <li><strong>Google</strong> — if you use Google Sign-In, Google processes authentication-related data under Google’s policies. Google Play services on your device may also process data as part of distributing and running apps from Google Play.</li>
       <li><strong>Content / asset hosts</strong> — the App may load public images or static game-related assets from third-party hosts (for example, game asset CDNs). Those hosts may receive standard technical request data such as IP address.</li>
       <li><strong>Service providers we may use in the future</strong> solely to host this website, send transactional email, or operate infrastructure, under contracts that limit use of personal data.</li>
@@ -131,9 +140,10 @@
       <li><strong>On-device language preference:</strong> retained until you clear App data, uninstall the App, or change the preference.</li>
       <li><strong>In-memory cache:</strong> temporary; cleared when the App process ends or the cache expires.</li>
       <li><strong>Google Sign-In session data on device:</strong> managed by the Google Sign-In / OS components according to your account choices; you can sign out from within the App where that feature is available, or revoke access in your Google Account permissions.</li>
+      <li><strong>Account profile, invites, and clan presence (Firestore):</strong> kept while your account exists; deleted when you request account deletion (see the Delete account page).</li>
+      <li><strong>Analytics events:</strong> retained by Google Analytics for up to 14 months.</li>
       <li><strong>Support emails you send us:</strong> retained only as long as needed to respond and keep a reasonable business record, unless a longer period is required by law.</li>
     </ul>
-    <p>We do not maintain a remote user profile database for CoC Analytics at the time this Policy is effective.</p>
 
     <h2>9. Security</h2>
     <p>
@@ -163,7 +173,7 @@
 
     <h2>12. Google Play Data Safety disclosures</h2>
     <p>
-      The data practices described in this Policy are intended to align with the Data Safety information we declare in Google Play Console. If our practices change (for example, if we add analytics, cloud accounts, or advertising), we will update this Policy and our Play Console declarations before or at the time those features roll out.
+      The data practices described in this Policy are intended to align with the Data Safety information we declare in Google Play Console. We declare: email and user IDs (account management), app interactions and device identifiers (analytics), all encrypted in transit and deletable on request. If our practices change (for example, if we add advertising), we will update this Policy and our Play Console declarations before or at the time those features roll out.
     </p>
 
     <h2>13. Third-party links and services</h2>
